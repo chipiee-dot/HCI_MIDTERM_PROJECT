@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chiper Midterm Project</title>
+
+    <!-- Google Font -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="24-1679_FELIX_STYLE.css" />
+  </head>
+
+  <body>
+    <!-- Particle Background -->
+    <canvas id="particles"></canvas>
+
+    <!-- Main Content -->
+    <div class="container">
+      <h1 class="fade-in">
+        WELCOME TO <span class="chiper-text">CHIPER'S</span> MIDTERM PROJECT
+      </h1>
+
+      <p class="fade-in delay">Feel free to explore</p>
+
+      <button class="explore-btn fade-in delay2" onclick="showHome()">
+        Explore
+      </button>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar" id="navbar" style="display: none">
+      <a href="#" onclick="showTopic('io')" class="nav-link active"
+        >Input / Output</a
+      >
+      <a href="#" onclick="showTopic('variables')" class="nav-link"
+        >Variables & Data Types</a
+      >
+      <a href="#" onclick="showTopic('conditionals')" class="nav-link"
+        >Conditional Statements</a
+      >
+      <a href="#" onclick="showTopic('loops')" class="nav-link">Loops</a>
+    </nav>
+
+    <!-- Content Sections -->
+    <div class="content" id="content" style="display: none">
+      <!-- Input / Output Section -->
+      <div id="io-section" class="topic-section active">
+        <h1>Input / Output Examples</h1>
+        <div class="examples-grid">
+          <div class="example-card">
+            <h3>Hello World</h3>
+            <p>Display a personalized greeting.</p>
+            <input id="io1-input" placeholder="Enter your name" />
+            <button onclick="runIO1()">Run</button>
+            <button onclick="clearIO1()" class="clear-btn">Clear</button>
+            <div id="io1-output" class="output"></div>
+            <pre><code>console.log("Hello, " + name + "!");</code></pre>
+          </div>
+          <div class="example-card">
+            <h3>Number Input</h3>
+            <p>Enter a number and see it doubled.</p>
+            <input id="io2-input" type="number" placeholder="Enter a number" />
+            <button onclick="runIO2()">Calculate</button>
+            <button onclick="clearIO2()" class="clear-btn">Clear</button>
+            <div id="io2-output" class="output"></div>
+            <pre><code>let doubled = num * 2; console.log(doubled);</code></pre>
+          </div>
+          <div class="example-card">
+            <h3>String Concatenation</h3>
+            <p>Combine two strings.</p>
+            <input id="io3-input1" placeholder="First string" />
+            <input id="io3-input2" placeholder="Second string" />
+            <button onclick="runIO3()">Combine</button>
+            <button onclick="clearIO3()" class="clear-btn">Clear</button>
+            <div id="io3-output" class="output"></div>
+            <pre><code>let result = str1 + str2; console.log(result);</code></pre>
+          </div>
+          <div class="example-card">
+            <h3>Multiple Inputs</h3>
+            <p>Calculate age from birth year.</p>
+            <input id="io4-input" type="number" placeholder="Birth year" />
+            <button onclick="runIO4()">Calculate Age</button>
+            <button onclick="clearIO4()" class="clear-btn">Clear</button>
+            <div id="io4-output" class="output"></div>
+            <pre><code>let age = 2026 - birthYear; console.log("Age: " + age);</code></pre>
+          </div>
+          <div class="example-card">
+            <h3>Formatted Output</h3>
+            <p>Display user info in a formatted way.</p>
+            <input id="io5-name" placeholder="Name" />
+            <input id="io5-age" type="number" placeholder="Age" />
+            <button onclick="runIO5()">Display</button>
+            <button onclick="clearIO5()" class="clear-btn">Clear</button>
+            <div id="io5-output" class="output"></div>
+            <pre><code>console.log(`Name: ${name}, Age: ${age}`);</code></pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- Variables Section -->
+      <div id="variables-section" class="topic-section">
+        <h1>Variables & Data Types Examples</h1>
+        <div class="examples-grid">
+          <div class="example-card">
+            <h3>Variable Declaration</h3>
+            <p>Declare and display different data types.</p>
+            <button onclick="runVar1()">Run</button>
+            <button onclick="clearVar1()" class="clear-btn">Clear</button>
+            <div id="var1-output" class="output"></div>
+            <pre><code>let name = "John"; let age = 25; let isStudent = true;</code></pre>
+          </div>
+          <!-- Add 4 more similar -->
+          <div class="example-card">
+            <h3>Type Conversion</h3>
+            <p>Convert string to number.</p>
+            <input
+              id="var2-input"
+              placeholder="Enter number as string"
+            /><button onclick="runVar2()">Convert</button>
+            <button onclick="clearVar2()" class="clear-btn">Clear</button>
+            <div id="var2-output" class="output"></div>
+            <pre><code>let num = parseInt(str);</code></pre>
+          </div>
+          <div class="example-card">
+            <h3>Array Basics</h3>
+            <p>Create and access array elements.</p>
+            <button onclick="runVar3()">Run</button>
+            <button onclick="clearVar3()" class="clear-btn">Clear</button>
+            <div id="var3-output" class="output"></div>
+            <pre><code>let arr = [1,2,3]; console.log(arr[0]);</code></pre>
+          </div>
+          <div class="example-card">
+            <h3>Object Properties</h3>
+            <p>Access object properties.</p>
+            <button onclick="runVar4()">Run</button>
+            <button onclick="clearVar4()" class="clear-btn">Clear</button>
+            <div id="var4-output" class="output"></div>
+            <pre><code>let obj = {name: "John", age: 25};</code></pre>
+          </div>
+          <div class="example-card">
+            <h3>Constants</h3>
+            <p>Use const for immutable values.</p>
+            <button onclick="runVar5()">Run</button>
+            <button onclick="clearVar5()" class="clear-btn">Clear</button>
+            <div id="var5-output" class="output"></div>
+            <pre><code>const PI = 3.14;</code></pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- Conditionals Section -->
+      <div id="conditionals-section" class="topic-section">
+        <h1>Conditional Statements Examples</h1>
+        <div class="examples-grid">
+          <div class="example-card">
+            <h3>If-Else</h3>
+            <p>Check if number is even or odd.</p>
+            <input id="cond1-input" type="number" /><button
+              onclick="runCond1()"
+            >
+              Check
+            </button>
+            <button onclick="clearCond1()" class="clear-btn">Clear</button>
+            <div id="cond1-output" class="output"></div>
+            <pre><code>if (num % 2 === 0) { "Even" } else { "Odd" }</code></pre>
+          </div>
+          <!-- Add 4 more -->
+          <div class="example-card">
+            <h3>Switch Case</h3>
+            <p>Day of the week.</p>
+            <input id="cond2-input" type="number" placeholder="1-7" /><button
+              onclick="runCond2()"
+            >
+              Get Day
+            </button>
+            <button onclick="clearCond2()" class="clear-btn">Clear</button>
+            <div id="cond2-output" class="output"></div>
+            <pre><code>switch(day) { case 1: "Monday"; ... }</code></pre>
+          </div>
+          <div class="example-card">
+            <h3>Ternary Operator</h3>
+            <p>Check age group.</p>
+            <input id="cond3-input" type="number" /><button
+              onclick="runCond3()"
+            >
+              Check
+            </button>
+            <button onclick="clearCond3()" class="clear-btn">Clear</button>
+            <div id="cond3-output" class="output"></div>
+            <pre><code>age >= 18 ? "Adult" : "Minor"</code></pre>
+          </div>
+          <div class="example-card">
+            <h3>Nested If</h3>
+            <p>Grade calculator.</p>
+            <input id="cond4-input" type="number" /><button
+              onclick="runCond4()"
+            >
+              Grade
+            </button>
+            <button onclick="clearCond4()" class="clear-btn">Clear</button>
+            <div id="cond4-output" class="output"></div>
+            <pre><code>if (score >= 90) "A" else if...</code></pre>
+          </div>
+          <div class="example-card">
+            <h3>Logical Operators</h3>
+            <p>Check eligibility.</p>
+            <input id="cond5-age" type="number" /><input
+              id="cond5-score"
+              type="number"
+            /><button onclick="runCond5()">Check</button>
+            <button onclick="clearCond5()" class="clear-btn">Clear</button>
+            <div id="cond5-output" class="output"></div>
+            <pre><code>if (age >= 18 && score >= 50) "Eligible"</code></pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- Loops Section -->
+      <div id="loops-section" class="topic-section">
+        <h1>Loops Examples</h1>
+        <div class="examples-grid">
+          <div class="example-card">
+            <h3>For Loop</h3>
+            <p>Sum numbers 1 to 5.</p>
+            <button onclick="runLoop1()">Calculate</button>
+            <button onclick="clearLoop1()" class="clear-btn">Clear</button>
+            <div id="loop1-output" class="output"></div>
+            <pre><code>let sum = 0; for(let i=1; i<=5; i++) sum += i;</code></pre>
+          </div>
+          <!-- Add 4 more -->
+          <div class="example-card">
+            <h3>While Loop</h3>
+            <p>Countdown from 5.</p>
+            <button onclick="runLoop2()">Start</button>
+            <button onclick="clearLoop2()" class="clear-btn">Clear</button>
+            <div id="loop2-output" class="output"></div>
+            <pre><code>let i = 5; while(i > 0) { console.log(i); i--; }</code></pre>
+          </div>
+          <div class="example-card">
+            <h3>Do-While Loop</h3>
+            <p>Guess the number.</p>
+            <input id="loop3-input" type="number" /><button
+              onclick="runLoop3()"
+            >
+              Guess
+            </button>
+            <button onclick="clearLoop3()" class="clear-btn">Clear</button>
+            <div id="loop3-output" class="output"></div>
+            <pre><code>do { guess = prompt(); } while(guess != target);</code></pre>
+          </div>
+          <div class="example-card">
+            <h3>For-In Loop</h3>
+            <p>Iterate object properties.</p>
+            <button onclick="runLoop4()">Run</button>
+            <button onclick="clearLoop4()" class="clear-btn">Clear</button>
+            <div id="loop4-output" class="output"></div>
+            <pre><code>for(let key in obj) console.log(key);</code></pre>
+          </div>
+          <div class="example-card">
+            <h3>For-Of Loop</h3>
+            <p>Iterate array elements.</p>
+            <button onclick="runLoop5()">Run</button>
+            <button onclick="clearLoop5()" class="clear-btn">Clear</button>
+            <div id="loop5-output" class="output"></div>
+            <pre><code>for(let item of arr) console.log(item);</code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <p>Made by Chiper John Felix © 2026</p>
+    </footer>
+
+    <script src="24-1679_FELIX_SCRIPT.js"></script>
+  </body>
+</html>
